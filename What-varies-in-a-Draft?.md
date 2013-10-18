@@ -6,9 +6,9 @@ So, what we really need to know is _what are the variables in a draft_?
 Bolded text differs from draft to draft, and therefore needs to be configurable by the user.
 
 ### A Magic booster draft
-Each drafter has **3 packs**.
+Each drafter has **3 packs from potentially different Magic sets**.
 
-Each pack consists of **15 cards** from **a given Magic set (plus basic land)**, chosen **non-uniformly according to that set's distribution, with duplication** between packs.
+Each pack consists of **15 cards** from **a given Magic set (plus basic land)**, chosen **non-uniformly according to that set's distribution, with duplication** between packs. 
 
 Each drafter opens the first pack **simultaneously** and **secretly**, picks **1 card** to keep, and passes the remainder to their **left**.
 
@@ -26,7 +26,17 @@ Each pack consists of **15 cards** from **a fixed list**, chosen **uniformly wit
 Otherwise, same as a booster draft.
 
 ### A Magic Rochester draft
-ToDo
+
+Each drafter has **3 packs** as per other Magic drafts.
+
+**One drafter at a time** opens their first pack **openly** (i.e. **sequentially, not simultaneously**).  That player picks **1 card** to keep, and passes the remainder to the **next player in order 123456788765432**.
+
+Pick process is repeated until **all 15 cards** have been picked.
+
+Picks are **public and reviewable**.
+
+Pack process is repeated for **each of the next 3*NUMPLAYERS packs, with the next player in sequence being the opener and the player to their right being the wheel**.
+ 
 
 ### 7 Wonders
 _Additional rules apply! These represent just the taking of cards out of packs._
@@ -49,7 +59,7 @@ Pack process is repeated for **pack two, passing right**; then **pack three, pas
 
 Each drafter has **2 packs: 1 of Occupations and 1 of Minor Improvements**.
 
-Each pack consists of **7 cards** from **one or more given Agricola decks**, chosen **uniformly without duplication** between packs.
+Each pack consists of **7 cards** from **one or more given Agricola decks shuffled together**, chosen **uniformly without duplication** between packs.
 
 Each drafter opens the first pack **simultaneously** and **secretly**, picks **1 card** to keep, and passes the remainder to their **left**.
 
