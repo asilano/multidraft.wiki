@@ -5,8 +5,8 @@
 This can be taken as:
 
 * Allow a user to specify a set of "cards" to be drafted.
-** Must-have examples: Multiverse cards,
-** Nice-to-have examples: 
+    * Must-have examples: Multiverse cards,
+    * Nice-to-have examples: 
 * Allow a user to create a drafting event from that set of cards.
 
 During a drafting event, participating users should be able to:
