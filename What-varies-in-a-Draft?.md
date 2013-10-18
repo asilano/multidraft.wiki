@@ -2,11 +2,27 @@ CH's plan for MultiDraft is that it should support different types of draft. It 
 
 So, what we really need to know is _what are the variables in a draft_?
 
+## Variables
+_Distilled from the examples below._
+
+* **Number of packs** per drafter
+* For each pack (for each drafter; although setup may assume pack patterns are common to all drafters)
+  * **Card pool**
+  * **Number of cards** and (optionally) **Distribution**
+  * Where card pool is common to all drafters, whether **Duplication** is allowed
+* Is pack opening **Simultaneous** or **One at a Time**?
+  * If One at a Time, what is the **Order of Opening Packs**?
+* Is pack opening **Secret** or **Open**? _(these two variables on pack opening may prove equivalent)_
+* **Direction of passing**, for each pack number. Must allow complex orders (Rochester)
+* Are picks **Secret** or **Open**? _(This implies whether queued packs may always be picked from)_
+
+At present, *Number of cards picked* is always 1.
+
 ## Examples
 Bolded text differs from draft to draft, and therefore needs to be configurable by the user.
 
 ### A Magic booster draft
-Each drafter has **3 packs from potentially different Magic sets**.
+Each drafter has **3 packs from potentially different Magic sets**. While it is common for each drafter to have the same packs as each other drafter, it's not strictly required.
 
 Each pack consists of **15 cards** from **a given Magic set (plus basic land)**, chosen **non-uniformly according to that set's distribution, with duplication** between packs. 
 
