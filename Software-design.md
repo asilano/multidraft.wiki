@@ -7,4 +7,6 @@ First off, what technology are we looking at using? The obvious would be:
 * potentially using Compass
 * hosted on heroku cedar
 
-Why? We're both familiar with it to some extent. Why not Rails 4, the new shiny? Or Ruby 2, the new shiny? Well, for one - I'm pretty much stuck with Windows, which means RailsInstaller is by far the easiest way to get set up; and that only has 3.x and 1.9 at the moment.
+Why? We're both familiar with it to some extent. Why not Rails 4, the new shiny? Or Ruby 2, the new shiny? Well, for one - I'm pretty much stuck with Windows, which means RailsInstaller is by far the easiest way to get set up; and that only has 3.x and 1.9 at the moment. --CH
+
+I'm certainly happy with all that. I'd also be developing from Windows for the most part, and I prefer simpler setups to less-simple ones, so sticking with what's supported by RailsInstaller is fine by me. --AC
