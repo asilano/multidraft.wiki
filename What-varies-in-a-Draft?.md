@@ -33,7 +33,7 @@ _Additional rules apply! These represent just the taking of cards out of packs._
 
 **Minimum 3 drafters** _(rules change with 2)_
 
-Each drafter has **3 packs**.
+Each drafter has **3 packs in a specified order, drawn from potentially different sets**.
 
 Each pack consists of **7 cards** from **a fixed list** _(varying with number of players)_, chosen **uniformly without duplication** between packs _(the list should be exhausted by the picking)_
 
@@ -46,4 +46,16 @@ Picks are **open** _(once each drafter has picked, the picks are revealed. A dra
 Pack process is repeated for **pack two, passing right**; then **pack three, passing left**.
 
 ### Agricola setup
-ToDo by Alex (CH lacks the rules!)
+
+Each drafter has **2 packs: 1 of Occupations and 1 of Minor Improvements**.
+
+Each pack consists of **7 cards** from **one or more given Agricola decks**, chosen **uniformly without duplication** between packs.
+
+Each drafter opens the first pack **simultaneously** and **secretly**, picks **1 card** to keep, and passes the remainder to their **left**.
+
+Pick process is repeated until **all 7 cards** have been picked.
+
+Picks are **secret** _(therefore drafters may pick from any pack which has been passed to them without waiting)_.
+
+Pack process is repeated for **pack two, passing right**.
+ 
