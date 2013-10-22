@@ -18,7 +18,7 @@ _Distilled from the examples below._
 
 At present, *Number of cards picked* is always 1.
 * Except at the wheel of Rochester where player 8 picks twice in a row. This may be best considered as a complex passing order where the next player to pick may be the same as the current player.
-** *I, CH, agree that viewing it as an unusual player order is probably preferable.*
+  * *I, CH, agree that viewing it as an unusual player order is probably preferable.*
 
 ## Examples
 Bolded text differs from draft to draft, and therefore needs to be configurable by the user.
