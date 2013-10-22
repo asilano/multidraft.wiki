@@ -17,6 +17,7 @@ _Distilled from the examples below._
 * Are picks **Secret** or **Open**? _(This implies whether queued packs may always be picked from)_
 
 At present, *Number of cards picked* is always 1.
+* Except at the wheel of Rochester where player 8 picks twice in a row. This may be best considered as a complex passing order where the next player to pick may be the same as the current player.
 
 ## Examples
 Bolded text differs from draft to draft, and therefore needs to be configurable by the user.
