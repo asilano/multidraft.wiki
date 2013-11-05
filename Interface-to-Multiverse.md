@@ -1,1 +1,9 @@
 (How should Multidraft and Multiverse interact? What's the API?)
+
+> A potentially relevant consideration is what to show as card images. Multiverse currently supports requests in the form http://multiverse.heroku.com/cards/2278/mockup which are designed for rendering in popup tooltip divs (which is where my AJAX requests for mouseover on intra-Multiverse links go). However, that assumes you have Multiverse's CSS already applying on the current page. And of course this will retrieve the latest version of the card, which may have changed since the draft began. This might be desirable for early playtests (cf MaRo "I redesigned him while the ability was on the stack"), but probably isn't in general. 
+
+>  An alternative would be, at draft creation time, I could instead render images of all the cards in the set, using something like [CutyCapt](http://cutycapt.sourceforge.net/) or [WKHTMLtoPDF](https://code.google.com/p/wkhtmltopdf/). These will then be produced as PDF or PNG images and so fall into the "where to store files" considerations above. --AlexChurchill
+
+> > Rendering at creation time is probably the way to go. The mockup being unstyled HTML is not necessarily a problem (it would probably be fairly trivial to request or clone the relevant CSS and apply it only to Multiverse cards); but redesigning on the stack probably is.
+
+> If we choose to store on Amazon S3, it's worth noting that PUTs are more expensive than GETs; therefore it would be good practice to have Multidraft able to poll Multiverse for the last-changed time of a set, thereby allowing several drafts of the same timepoint with only one upload to S3. --CH
