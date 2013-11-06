@@ -20,4 +20,5 @@ During a drafting event, participating users should be able to:
 After a drafting event, participating users should be able to:
 
 * Create a decklist consisting of some subset of their drafted cards, plus optional basic resources
+
 > I'm very tempted to view deckbuilding as a future enhancement, unless we get on stonkingly well with the draft phase! --CH
