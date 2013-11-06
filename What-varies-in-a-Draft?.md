@@ -15,10 +15,16 @@ _Distilled from the examples below._
 * Is pack opening **Secret** or **Open**? _(these two variables on pack opening may prove equivalent)_
 * **Direction of passing**, for each pack number. Must allow complex orders (Rochester)
 * Are picks **Secret** or **Open**? _(This implies whether queued packs may always be picked from)_
+* Is there a **Deckbuilding** phase? _(Do players choose a subset of their picks, plus some basic cards, after the draft?)_
+  * What are the **Basic Cards**? _(At deck-building time, what cards can be added freely)_
+  * What are the **Deckbuilding Constraints**?
+    * At the moment, the only one I can think of is **Deck Size**
 
 At present, *Number of cards picked* is always 1.
 * Except at the wheel of Rochester where player 8 picks twice in a row. This may be best considered as a complex passing order where the next player to pick may be the same as the current player.
   * *I, CH, agree that viewing it as an unusual player order is probably preferable.*
+
+Deckbuilding may want to be a later addition; it's slightly orthogonal, and mildly complex.
 
 ## Examples
 Bolded text differs from draft to draft, and therefore needs to be configurable by the user.
@@ -35,6 +41,8 @@ Pick process is repeated until **all 15 cards** have been picked.
 Picks are **secret** _(therefore drafters may pick from any pack which has been passed to them without waiting)_.
 
 Pack process is repeated for **pack two, passing right**; then **pack three, passing left**.
+
+Players then **build a deck** (of **>=40 cards**, adding in **Basic Lands**).
  
 ### A Magic cube draft
 Each drafter has **3 packs**.
@@ -55,6 +63,7 @@ Picks are **public and reviewable**.
 
 Pack process is repeated for **each of the next 3*NUMPLAYERS packs, with the next player in sequence being the opener and the player to their right being the wheel**.
  
+Players then **build a deck** (of **>=40 cards**, adding in **Basic Lands**).
 
 ### 7 Wonders
 _Additional rules apply! These represent just the taking of cards out of packs._
@@ -73,6 +82,8 @@ Picks are **open** _(once each drafter has picked, the picks are revealed. A dra
 
 Pack process is repeated for **pack two, passing right**; then **pack three, passing left**.
 
+**No deck is built**
+
 ### Agricola setup
 
 Each drafter has **2 packs: 1 of Occupations and 1 of Minor Improvements**.
@@ -86,4 +97,5 @@ Pick process is repeated until **all 7 cards** have been picked.
 Picks are **secret** _(therefore drafters may pick from any pack which has been passed to them without waiting)_.
 
 Pack process is repeated for **pack two, passing right**.
- 
+
+**No deck is built**
