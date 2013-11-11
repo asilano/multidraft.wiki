@@ -30,9 +30,11 @@ class Drafter < AR::Base
                         # decide against here. Or there may not be any
                         # draft prefs.
   has_many :unopened_packs, :class => 'Pack',
-                            :conditions => {:opened => false}
+                            :conditions => {:opened => false},
+                            :order => 'pack_order'
   has_many :queued_packs, :class => 'Pack',
-                          :conditions => {:opened => true}  # Picks the player needs to make
+                          :conditions => {:opened => true},
+                          :order => 'pick_order'  # Picks the player needs to make
   # The above two could be a single has_many :packs, with a scope; but I think I prefer
   # making them two different associations
 end
@@ -47,26 +49,66 @@ class Draft < AR::Base
   has_one :parameters  # Holds all the stuff that varies per draft
   has_many :packs
   has_many :cards  # Packs and Cards may not be needed, as both should
-                   # always belong to a player
+                   # always belong to a drafter
 end
 
 # Parameters - the variables of a draft, as on wiki page "What varies in a draft?"
+# Some of these (or partials of these, as templates) should be permanently in the database.
 class Parameters < AR::Base
   belongs_to :draft
 
-  # Fields:  type_name ("Magic Booster", "Arcunda Rochester", "Agricola")
+  # Fields:  type_name ("Magic Booster", "Multiverse Rochester", "Agricola")
   #          pack_types (serialised Hash of player_id to array-of-packs [at least when drafters differ]
   #                      could be simple array of packs [when all drafters match]
-  #                      needs to point somehow to the appropriate S3 location)
+  #                      needs to point somehow to the appropriate S3 location.
+  #                      May include collation [as in, "{0.125M 0.875R} 3U 10C" or similar]?)
+  #          duplicates (Boolean, when all players have same packs. Whether a card can appear twice
+  #          simultaneous_open (Boolean, do all players open a pack at once, or is one pack opened
+  #                             and finished before the next one?)
+  #          opening_order (when simultaneous_open is false, what's the player order for pack opening)
+  #          secret_packs (Boolean, can you only see the pack you're picking from)
+  #          passing_order (serialised array of number-of-packs entries; each either :left or :right,
+  #                         or an array of (relative) seat numbers)
+  #          secret_picks (Boolean. True means only you see your picked cards; and you can pick from
+  #                        any waiting pack. False means each pick is shown to all players before the
+  #                        next pick can be processed) 
 
-  # ...incomplete...
+  # simultaneous_open, opening_order and secret_packs /may/ all be effectively the same field
+  # The definitions of pack_types, simultaneous_open, passing_order may prove mutually exclusive in 
+  # problematic ways, although I think we may be alright. Rochester would be: 
+  #   pack_types = ["THS", "THS", "THS"]
+  #   simultaneous_open = false
+  #   opening_order = [1,2,3,4,5,6,7,8]
+  #   passing_order = [1,2,3,4,5,6,7,8,8,7,6,5,4,3]
 end
 
+# A pack of cards to be picked from.
 class Pack < AR::Base
+  belongs_to :drafter  # The player who owns the unopened pack; or is next to pick from the
+                       # opened pack.
+  belongs_to :draft
+
+  # Fields: set  (needs to point to the appropriate S3 location somehow)
+  #         opened (Boolean. True implies the pack belongs to the drafter who is next
+  #                 to pick from it)
+  #         pack_order (order in which the owning player should open his packs)
+  #         pick_order (order in which the owning player should pick from his queued packs)
+
+  has_many :cards
 end
 
+# An individual card. May be in a pack, waiting to be picked; or simply belong to a drafter
+# who has already picked
 class Card < AR::Base
+  belongs_to :pack     # when not yet picked
+  belongs_to :drafter  # when picked
+
+  # Fields: set  (needs to point to the appropriate S3 location somehow)
+  #         identifier  (within the set. Could be a name, or a card-code. Whatever the S3 data
+  #                      is keyed off)
+  # If we do deck-construction, fields such as "in_deck" get added here
 end
+
 ```
           
 ***
