@@ -2,6 +2,7 @@
 
 * Test and customise / style all devise actions
   * Sign Up
+    * Including configuring email delivery on heroku
   * Confirm by email
   * Sign In
   * Sign Out
