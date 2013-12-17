@@ -10,3 +10,4 @@
   * Change email (reconfirm)
   * Forgot password
   * Destroy account
+* Add coveralls code coverage
