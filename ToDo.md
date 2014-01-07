@@ -4,8 +4,8 @@
   * _Sign Up (Done)_
     * _Including configuring email delivery on heroku (Done)_
   * _Confirm by email (Done)_
-  * Sign In
-  * Sign Out
+  * _Sign In (Done)_
+  * _Sign Out (Done)_
   * Change password
   * Change email (reconfirm)
   * Forgot password
