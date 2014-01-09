@@ -6,9 +6,10 @@
   * _Confirm by email (Done)_
   * _Sign In (Done)_
   * _Sign Out (Done)_
-  * Change password
-  * Change email (reconfirm)
+  * _Change password (Done)_
+  * _Change email (Done)_ (reconfirm)
   * Forgot password
   * Destroy account
 * _Add coveralls code coverage (Done)_
-* Style flash
+* _Style flash (Done)_
+* Add OpenID to devise
