@@ -8,8 +8,10 @@
   * _Sign Out (Done)_
   * _Change password (Done)_
   * _Change email (reconfirm) (Done)_
-  * Forgot password
+  * _Forgot password (Done)_
   * _Destroy account (Done)_
 * _Add coveralls code coverage (Done)_
 * _Style flash (Done)_
-* Add OpenID to devise
+* _Add OpenID to devise (Done)_
+* Add Facebook and Twitter authentication
+* Style for small screens
