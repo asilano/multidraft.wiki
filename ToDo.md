@@ -1,5 +1,6 @@
 **Immediate tasks**
 
+** Completed tasks **
 * Test and customise / style all devise actions _including error fields_
   * _Sign Up (Done)_
     * _Including configuring email delivery on heroku (Done)_
@@ -13,5 +14,8 @@
 * _Add coveralls code coverage (Done)_
 * _Style flash (Done)_
 * _Add OpenID to devise (Done)_
-* Add Facebook and Twitter authentication
-* Style for small screens
+* _Add Facebook authentication (Done)_ 
+* _Style for small screens (Started, ongoing)_
+
+**Sometime later**
+* Add Twitter authentication
