@@ -1,6 +1,7 @@
 **Immediate tasks**
 
 ** Completed tasks **
+
 * Test and customise / style all devise actions _including error fields_
   * _Sign Up (Done)_
     * _Including configuring email delivery on heroku (Done)_
