@@ -29,3 +29,25 @@ We should also consider whether non-fixed cardsets should be stored for subseque
 * Offer the draft creator the option to store the cardset for everyone/himself only
 * Allow users to notify us, the developers, with sets they think should be made permanent
 * None of the above - non-fixed sets are always ephemeral
+
+### Card Sets - proposal
+
+Here is CH's current thinking on how storage of card-sets should be handled. It is based on the following facts:
+
+1. Space on Amazon S3, at the scope of "some plain text per draftable set", is cheap; 1 cent per GB.
+2. PUT requests to Amazon S3 are pretty cheap; 1 cent per 2000 PUTs.
+3. GET Requests to Amazon S3 are very cheap; < 1 cent per 20,000 GETs. But requesting repeatedly through a draft can add up - at one 8-man Magic draft per day, you're looking at ~140,000 GETs per month (8 players * 3 packs * 14 cards * 14 picks)
+4. Free database space on heroku is limited, but not tiny; 10,000 rows. A single Magic draft needs only 336 for the cards in boosters.
+5. [mtgjson.com](mtgjson.com) and [mtgimage.com](mtgimage.com) exist (and are explicitly freely web-requestable).
+
+So, based on that:
+
+* There shall be a model `Set`, whose rows contain those sets Multidraft has drafted before, and therefore knows about. Each set shall point to a JSON file containing its cards - on mtgjson.com for real Magic sets; as a fixed file under Rails for fixed sets like Agricola; on Amazon S3 for others.
+  * A Multiverse `Set` shall be given by its name/multiverse ID **and** its last-modified timestamp.
+* There shall be two models, `CardTemplate` and `CardInstance`. The former shall be a _description_ of the card, where the latter shall be a _specific copy_ of the card in a draft somewhere. That is, the former has the card's rules etc, but isn't "physical"; the latter is "physically" involved in a draft, and tells you which `CardTemplate` says what the card looks like.
+* `Set` shall be pre-populated with some recent Magic sets (not all, that would eat a lot of rows. Instead, we provide the intelligence to interpret "Magic set with code ONS").
+* When a draft is created, its set shall be added to `Set`s if it is not there already. We then pull the linked JSON, and build `CardTemplate`s for each card in the set. (Obviously, for Multiverse sets etc. the JSON shall be constructed or requested, used, and stored on S3)
+* `CardTemplate`s get destroyed sometime after they stop being in use for a draft. Probably not _immediately_ after, to a) allow several consecutive drafts without repolling; and b) prevent a malicious user racking up a huge S3 bill by creating and destroying drafts on a script.
+* `Set`s do _not_ get destroyed rapidly, to save us repeatedly pushing the same set to S3. They can probably be aged after a somewhat longer time.
+
+As a minor adjunct to all this; we get 1 year free of S3, so we probably want to sign up for it as late as possible in the process. We get everything else working first, _and then_ add S3 persistence.
