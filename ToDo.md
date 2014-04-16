@@ -1,6 +1,9 @@
 **Immediate tasks**
 
-** Completed tasks **
+* Change duplicate card name behaviour to not mangle (duplicate names are OK)
+  * And we should store the card code and direct multiverse link, where applicable
+
+**Completed tasks**
 
 * Test and customise / style all devise actions _including error fields_
   * _Sign Up (Done)_
@@ -20,3 +23,4 @@
 
 **Sometime later**
 * Add Twitter authentication
+* Continue styling for small screens
