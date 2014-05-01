@@ -48,6 +48,7 @@ class CardTemplate < AR::Base
 end
 
 ## The following models are still to be implemented.
+
 # Drafter - a participant in a draft
 class Drafter < AR::Base
   belongs_to :user
@@ -55,21 +56,15 @@ class Drafter < AR::Base
 
   # Fields: seat
 
-  has_many :cards  # Picks already made. 
-                   # Could be HM :picks if we want to preserve history;
-                   # or we could rely on ordering the Card model
+  has_many :cards  # Picks already made. Order is preserved by the Card model
   has_one :preferences  # Optional. I rather like how free-dom inherits
                         # user prefs into per-game prefs; but we may
                         # decide against here. Or there may not be any
                         # draft prefs.
-  has_many :unopened_packs, :class => 'Pack',
-                            :conditions => {:opened => false},
-                            :order => 'pack_order'
-  has_many :queued_packs, :class => 'Pack',
-                          :conditions => {:opened => true},
-                          :order => 'pick_order'  # Picks the player needs to make
-  # The above two could be a single has_many :packs, with a scope; but I think I prefer
-  # making them two different associations
+  has_many :packs       # Scoping on Pack distinguishes unopened packs
+                        # (ordered by the order they need to be opened)
+                        # and queued packs (ordered by the order the
+                        # drafter needs to pick from them).
 end
 
 # Draft - oversight of everything related to one draft;
