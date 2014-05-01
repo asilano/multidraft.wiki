@@ -4,17 +4,50 @@
 ### Models
 
 ```ruby
+## The following models now exist in code
 # User - a registered account
 class User < AR::Base
-  # Fields: username
+  # Fields: name
   #         email
-  #         admin
-  #         <fields needed for auth; OpenID/Devise or whatever>
-  #         - the existence of the devise_openid_authenticatable gem is probably useful
-  has_many :drafters
-  has_one :settings  # Includes draft prefs as a nested model, if any exist
+  #         # admin - not currently needed
+  #         <fields needed for password auth via Devise>
+  has_many :authentications
+  # has_many :drafters - not yet implemented
+  # has_one :settings  - not yet implemented # Includes draft prefs as a nested model, if any exist
 end
 
+# Authentication - an per-user OpenID (or similar) login method
+class Authentication < AR::Base
+  # Fields: provider # i.e. open_id or facebook
+  #         uid
+  #         nickname # Human readable description, e.g. LiveJournal
+  belongs_to :user
+end
+
+# CardSet - a collection of card descriptions from which a draft pack may be formed
+class CardSet < AR::Base
+  # Fields: name
+  #         last_modified       # Relevant for versioning multiverse sets
+  #         remote_dictionary   # Boolean - set JSON is accessed by HTTP
+  #         dictionary_location # URL or local filename of set JSON
+  has_many :card_templates
+
+  # Implements prepare_for_draft, which (if needed) fetches and parses the
+  # JSON dictionary into the set's CardTemplates
+end
+
+# CardTemplate - The rules text etc. of a card. Not a physical card in a draft.
+# There would be exactly 1 CardTemplate for (say) Pharika's Cure; there may be
+# 0, 1 or more actual Cards using that template in active drafts.
+class CardTemplate < AR::Base
+  # Fields: name
+  #         rarity
+  #         fields # Serialised hash of everything else, e.g. mana_cost, text, image_name
+  #                # It _may_ be worth making the field an hstore type in postgres
+  belongs_to :card_set
+end
+
+## The following models are still to be implemented.
 # Drafter - a participant in a draft
 class Drafter < AR::Base
   belongs_to :user
