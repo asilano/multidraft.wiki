@@ -45,6 +45,7 @@ class CardTemplate < AR::Base
   #         fields # Serialised hash of everything else, e.g. mana_cost, text, image_name
   #                # It _may_ be worth making the field an hstore type in postgres
   belongs_to :card_set
+  has_many :cards
 end
 
 ## The following models are still to be implemented.
@@ -115,14 +116,17 @@ class Pack < AR::Base
   belongs_to :drafter  # The player who owns the unopened pack; or is next to pick from the
                        # opened pack.
   belongs_to :draft
+  belongs_to :card_set
 
-  # Fields: set  (needs to point to the appropriate S3 location somehow)
-  #         opened (Boolean. True implies the pack belongs to the drafter who is next
+  # Fields: opened (Boolean. True implies the pack belongs to the drafter who is next
   #                 to pick from it)
   #         pack_order (order in which the owning player should open his packs)
   #         pick_order (order in which the owning player should pick from his queued packs)
 
   has_many :cards
+
+  scope :queued -> { where { opened == true }.order(:pick_order) }
+  scope :unopened -> { where {opened == false }.order(:pack_order) }
 end
 
 # An individual card. May be in a pack, waiting to be picked; or simply belong to a drafter
@@ -131,9 +135,10 @@ class Card < AR::Base
   belongs_to :pack     # when not yet picked
   belongs_to :drafter  # when picked
 
-  # Fields: set  (needs to point to the appropriate S3 location somehow)
-  #         identifier  (within the set. Could be a name, or a card-code. Whatever the S3 data
-  #                      is keyed off)
+  belongs_to :card_template
+
+  # Fields: pack_number - set when picked
+  #         pick_number - ditto
   # If we do deck-construction, fields such as "in_deck" get added here
 end
 
