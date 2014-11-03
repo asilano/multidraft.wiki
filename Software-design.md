@@ -1,3 +1,7 @@
+The below may have been somewhat superseded by the discovery that OpenShift provides persistent data storage for its apps - a generous 1GB, although that does include the repo, app and database. Therefore, we shouldn't need to pay for S3 storage.
+
+The design notes are probably still good design, though.
+----
 (At a lower level, what will the various bits of software do?)
 
 First off, what technology are we looking at using? The obvious would be:
