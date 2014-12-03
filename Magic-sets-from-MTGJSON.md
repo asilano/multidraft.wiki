@@ -12,4 +12,4 @@ Additionally, Planar Chaos may need to be stored locally. Its booster field is `
 ***
 As an additional question, I need to consider whether we want to make _all_ the sets listed in SetList.json available (it includes things like Duel Decks and the Commander's Arsenal), or just the expansions, or some selected mix (for example, we probably want Conspiracy).
 
-> *"we probably want Conspiracy" - really? Are we proposing to add code to handle Cogwork Spy? Agent of Acquisitions? Cogwork Librarian? *Lore Seeker*? Whispergear Sneak and Paliano? All of them are probably doable, but would need quite a bit of extra coding and testing... --AC*
+> _"we probably want Conspiracy" - really? Are we proposing to add code to handle Cogwork Spy? Agent of Acquisitions? Cogwork Librarian? **Lore Seeker**? Whispergear Sneak and Paliano? All of them are probably doable, but would need quite a bit of extra coding and testing... --AC_
