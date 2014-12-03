@@ -8,7 +8,7 @@ Some Magic sets (as provided by mtgjson) include non-standard booster distributi
 
 Additionally, Planar Chaos may need to be stored locally. Its booster field is `["rare","uncommon","uncommon","common","common","common","common","common","common","common","common","timeshifted common","timeshifted common","timeshifted common",["timeshifted rare","timeshifted uncommon"]]`, which _mostly_ works; but without some editing or code changes the timeshifted rares and uncommons will be picked equally often, rather than in correct proportion.
 
-
+_Conspiracy itself would also need a slot for draft-matters, because the draft-matters cards come in different rarities. --AC_
 ***
 As an additional question, I need to consider whether we want to make _all_ the sets listed in SetList.json available (it includes things like Duel Decks and the Commander's Arsenal), or just the expansions, or some selected mix (for example, we probably want Conspiracy).
 
