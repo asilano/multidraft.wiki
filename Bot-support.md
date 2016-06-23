@@ -1,0 +1,7 @@
+It occurs that, at least to start with, we may not have enough players to fill draft pods, so having computer players able to sit in would help. But equally, I don't want to have to write complex best-pick logic. So here's the plan.
+
+Without any further information, I'll make bots prefer Mythics to Rares to Uncommons to Commons, just as a baseline starting point. Then, whenever a human picks a card, I'll update a YAML file (which I can do with Openshift - I can write to the file system) to make the card more-or-less attractive, based on how early in a pack it was picked.
+
+So, picking numbers wildly, you'd start by weighting Mythics 15, R 10, U 5, C 3, say. Then whenever a card is picked, increase its weight by... say, (8 - pick position). So a first-picked common is now considered better than all unseen uncommons and as good as all unseen rares. Apply some modifier for matching colours (maybe artificially weight up each card in a booster by half the total weight of cards picked in that colour).
+
+Cards will be indexed by their Multiverse ID for official cards, and by their ID in @alextfish's Multiverse if home-made. That means the system will also cope with situations like Shatter being better than Terror in Mirrodin. Care will need to be taken over changing cards from Multiverse.
